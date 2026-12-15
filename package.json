@@ -5,9 +5,13 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "dev": "node --watch local-server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "dev": "node --watch --env-file=.env server.js",
+  "seed": "node --env-file=.env seed.js",
+  "start": "node server.js"
+},
+"engines": {
+  "node": ">=22 <25"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
