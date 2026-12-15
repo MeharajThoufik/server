@@ -2,6 +2,7 @@ import express from 'express'
 import { Product } from './models/Product.js';
 import mongoose from 'mongoose'
 import cors from 'cors'
+import { port,mongodb_port } from './api.js';
 
 const app = express()
 app.use(cors())
@@ -65,9 +66,9 @@ app.delete('/api/products/:slug', async (req, res) => {
 })
 
 
-await mongoose.connect('mongodb://localhost:27017/campus-store')
-console.log('Connected to MongoDB')
+await mongoose.connect(mongodb_port);
+console.log('Connected to MongoDB');
 
-app.listen(3000, () => {
-  console.log('Server running at http://localhost:3000')
+app.listen(port, () => {
+  console.log(`Server running at http://localhost:${port}`)
 })
